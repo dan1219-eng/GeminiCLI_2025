@@ -5,6 +5,7 @@
   "main": "index.js",
   "dependencies": {
     "@google-cloud/functions-framework": "^3.0.0",
-    "@google-cloud/secret-manager": "^5.0.0"
+    "@google-cloud/secret-manager": "^5.0.0",
+    "@google/genai": "^1.14.0"
   }
 }

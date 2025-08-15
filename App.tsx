@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import ReactQuill from 'react-quill-new';
 import 'react-quill-new/dist/quill.snow.css';
-import { generateTitles, rewriteArticle, proofreadArticle } from './lib/gemini';
+
+
 
 function App() {
   const [value, setValue] = useState('');
@@ -34,7 +35,14 @@ function App() {
   };
 
   const handleGenerateTitles = async () => {
-    const generatedTitles = await generateTitles(value);
+    const response = await fetch('https://us-central1-gcp-project-for-gemini.cloudfunctions.net/generateTitles', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ articleBody: value }),
+    });
+    const generatedTitles = await response.json();
     setTitles(generatedTitles);
   };
 
@@ -42,7 +50,14 @@ function App() {
     const selectedPlatform = Object.keys(platforms).find(platform => platforms[platform as keyof typeof platforms]);
     if (selectedPlatform) {
       const style = styles[selectedPlatform];
-      const rewrittenArticle = await rewriteArticle(value, style);
+      const response = await fetch('https://us-central1-gcp-project-for-gemini.cloudfunctions.net/rewriteArticle', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ articleBody: value, style }),
+      });
+      const rewrittenArticle = await response.text();
       setValue(rewrittenArticle);
     } else {
       alert('Please select a platform first.');
@@ -50,7 +65,14 @@ function App() {
   };
 
   const handleProofread = async () => {
-    const proofreadArticleText = await proofreadArticle(value);
+    const response = await fetch('https://us-central1-gcp-project-for-gemini.cloudfunctions.net/proofreadArticle', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ articleBody: value }),
+    });
+    const proofreadArticleText = await response.text();
     setValue(proofreadArticleText);
   };
 
