@@ -31,49 +31,72 @@ function App() {
     }));
   };
 
+  const handlePublish = () => {
+    alert('Publishing content...');
+  };
+
   return (
-    <div style={{ height: '100vh', padding: '20px', color: 'white' }}>
-      <ReactQuill
-        theme="snow"
-        value={value}
-        onChange={setValue}
-        modules={{
-          toolbar: [
-            [{ 'header': [1, 2, false] }],
-            ['bold', 'italic', 'underline'],
-            [{'list': 'ordered'}, {'list': 'bullet'}],
-            ['link', 'image'],
-            ['clean']
-          ],
-        }}
-        style={{ height: 'calc(100% - 150px)' }}
-      />
-      <div style={{ marginTop: '20px' }}>
-        <h2>Select Platforms:</h2>
-        {Object.keys(platforms).map(platform => (
-          <div key={platform}>
-            <label>
-              <input
-                type="checkbox"
-                name={platform}
-                checked={platforms[platform as keyof typeof platforms]}
-                onChange={handleCheckboxChange}
-              />
-              {platform}
-            </label>
-            {platforms[platform as keyof typeof platforms] && (
-              <select
-                name={platform}
-                value={styles[platform as keyof typeof styles]}
-                onChange={handleStyleChange}
-                style={{ marginLeft: '10px', color: 'black' }}
-              >
-                <option value="Formal">Formal</option>
-                <option value="Casual">Casual</option>
-              </select>
-            )}
-          </div>
-        ))}
+    <div style={{ display: 'flex', height: '100vh', padding: '20px', backgroundColor: '#282c34', color: 'white' }}>
+      <div style={{ flex: 3, marginRight: '20px' }}>
+        <ReactQuill
+          theme="snow"
+          value={value}
+          onChange={setValue}
+          modules={{
+            toolbar: [
+              [{ 'header': [1, 2, false] }],
+              ['bold', 'italic', 'underline'],
+              [{'list': 'ordered'}, {'list': 'bullet'}],
+              ['link', 'image'],
+              ['clean']
+            ],
+          }}
+          style={{ height: '100%', backgroundColor: 'white', color: 'black' }}
+        />
+      </div>
+      <div style={{ flex: 1 }}>
+        <h2>Settings</h2>
+        <div style={{ marginTop: '20px' }}>
+          <h3>Select Platforms:</h3>
+          {Object.keys(platforms).map(platform => (
+            <div key={platform} style={{ marginBottom: '10px' }}>
+              <label>
+                <input
+                  type="checkbox"
+                  name={platform}
+                  checked={platforms[platform as keyof typeof platforms]}
+                  onChange={handleCheckboxChange}
+                />
+                {platform}
+              </label>
+              {platforms[platform as keyof typeof platforms] && (
+                <select
+                  name={platform}
+                  value={styles[platform as keyof typeof styles]}
+                  onChange={handleStyleChange}
+                  style={{ marginLeft: '10px', color: 'black' }}
+                >
+                  <option value="Formal">Formal</option>
+                  <option value="Casual">Casual</option>
+                </select>
+              )}
+            </div>
+          ))}
+        </div>
+        <button
+          onClick={handlePublish}
+          style={{
+            marginTop: '20px',
+            padding: '10px 20px',
+            backgroundColor: '#61dafb',
+            color: 'white',
+            border: 'none',
+            borderRadius: '5px',
+            cursor: 'pointer'
+          }}
+        >
+          Publish
+        </button>
       </div>
     </div>
   );
