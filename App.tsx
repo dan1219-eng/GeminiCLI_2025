@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import ReactQuill from 'react-quill-new';
 import 'react-quill-new/dist/quill.snow.css';
-import { generateTitles, rewriteArticle } from './lib/gemini';
+import { generateTitles, rewriteArticle, proofreadArticle } from './lib/gemini';
 
 function App() {
   const [value, setValue] = useState('');
@@ -47,6 +47,11 @@ function App() {
     } else {
       alert('Please select a platform first.');
     }
+  };
+
+  const handleProofread = async () => {
+    const proofreadArticleText = await proofreadArticle(value);
+    setValue(proofreadArticleText);
   };
 
   const handlePublish = () => {
@@ -113,6 +118,9 @@ function App() {
           </button>
           <button onClick={handleRewrite} style={{ marginTop: '10px', marginLeft: '10px' }}>
             Rewrite
+          </button>
+          <button onClick={handleProofread} style={{ marginTop: '10px', marginLeft: '10px' }}>
+            Proofread
           </button>
         </div>
         <button
