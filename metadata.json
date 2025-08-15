@@ -1,0 +1,6 @@
+{
+  "name": "思想拡張エンジン Synapse",
+  "description": "思想拡張エンジン「Synapse」のフロントエンドとして機能するReactアプリケーションです。ユーザーが記事を執筆し、複数の投稿先とカスタムスタイルを選択して、一括で公開指示を出すことができます。",
+  "requestFramePermissions": [],
+  "prompt": ""
+}
