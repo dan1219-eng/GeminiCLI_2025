@@ -1,7 +1,29 @@
-import { jsx as _jsx } from "react/jsx-runtime";
+import { useState } from 'react';
+import ReactQuill from 'react-quill-new';
+import 'react-quill-new/dist/quill.snow.css';
 
 function App() {
-  return _jsx("div", { children: _jsx("h1", { className: "p-4 text-3xl font-bold underline text-white", children: "Hello, Synapse!" }) });
+  const [value, setValue] = useState('');
+
+  return (
+    <div style={{ height: '100vh', padding: '20px' }}>
+      <ReactQuill
+        theme="snow"
+        value={value}
+        onChange={setValue}
+        modules={{
+          toolbar: [
+            [{ 'header': [1, 2, false] }],
+            ['bold', 'italic', 'underline'],
+            [{'list': 'ordered'}, {'list': 'bullet'}],
+            ['link', 'image'],
+            ['clean']
+          ],
+        }}
+        style={{ height: 'calc(100% - 42px)' }}
+      />
+    </div>
+  );
 }
 
 export default App;
