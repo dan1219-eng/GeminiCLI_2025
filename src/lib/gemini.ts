@@ -18,3 +18,15 @@ export async function generateTitles(articleBody: string): Promise<string[]> {
   return text.split('\n').filter(title => title.trim() !== '');
 }
 
+export async function rewriteArticle(articleBody: string, style: 'Formal' | 'Casual'): Promise<string> {
+  const model = genAI.getGenerativeModel({ model: "gemini-pro" });
+
+  const prompt = `Rewrite the following article in a ${style} style:\n\n${articleBody}`;
+
+  const result = await model.generateContent(prompt);
+  const response = await result.response;
+  const text = response.text();
+
+  return text;
+}
+

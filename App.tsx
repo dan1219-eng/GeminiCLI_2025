@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import ReactQuill from 'react-quill-new';
 import 'react-quill-new/dist/quill.snow.css';
-import { generateTitles } from './lib/gemini';
+import { generateTitles, rewriteArticle } from './lib/gemini';
 
 function App() {
   const [value, setValue] = useState('');
@@ -10,7 +10,7 @@ function App() {
     X: false,
     Facebook: false,
   });
-  const [styles, setStyles] = useState({
+  const [styles, setStyles] = useState<{ [key: string]: 'Formal' | 'Casual' }>({
     Blog: 'Formal',
     X: 'Casual',
     Facebook: 'Casual',
@@ -29,13 +29,24 @@ function App() {
     const { name, value } = event.target;
     setStyles(prevStyles => ({
       ...prevStyles,
-      [name]: value,
+      [name]: value as 'Formal' | 'Casual',
     }));
   };
 
   const handleGenerateTitles = async () => {
     const generatedTitles = await generateTitles(value);
     setTitles(generatedTitles);
+  };
+
+  const handleRewrite = async () => {
+    const selectedPlatform = Object.keys(platforms).find(platform => platforms[platform as keyof typeof platforms]);
+    if (selectedPlatform) {
+      const style = styles[selectedPlatform];
+      const rewrittenArticle = await rewriteArticle(value, style);
+      setValue(rewrittenArticle);
+    } else {
+      alert('Please select a platform first.');
+    }
   };
 
   const handlePublish = () => {
@@ -99,6 +110,9 @@ function App() {
           </ul>
           <button onClick={handleGenerateTitles} style={{ marginTop: '10px' }}>
             Generate Titles
+          </button>
+          <button onClick={handleRewrite} style={{ marginTop: '10px', marginLeft: '10px' }}>
+            Rewrite
           </button>
         </div>
         <button
