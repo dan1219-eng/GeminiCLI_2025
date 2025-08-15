@@ -9,12 +9,25 @@ function App() {
     X: false,
     Facebook: false,
   });
+  const [styles, setStyles] = useState({
+    Blog: 'Formal',
+    X: 'Casual',
+    Facebook: 'Casual',
+  });
 
   const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { name, checked } = event.target;
     setPlatforms(prevPlatforms => ({
       ...prevPlatforms,
       [name]: checked,
+    }));
+  };
+
+  const handleStyleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    const { name, value } = event.target;
+    setStyles(prevStyles => ({
+      ...prevStyles,
+      [name]: value,
     }));
   };
 
@@ -33,43 +46,34 @@ function App() {
             ['clean']
           ],
         }}
-        style={{ height: 'calc(100% - 100px)' }}
+        style={{ height: 'calc(100% - 150px)' }}
       />
       <div style={{ marginTop: '20px' }}>
         <h2>Select Platforms:</h2>
-        <div>
-          <label>
-            <input
-              type="checkbox"
-              name="Blog"
-              checked={platforms.Blog}
-              onChange={handleCheckboxChange}
-            />
-            Blog
-          </label>
-        </div>
-        <div>
-          <label>
-            <input
-              type="checkbox"
-              name="X"
-              checked={platforms.X}
-              onChange={handleCheckboxChange}
-            />
-            X
-          </label>
-        </div>
-        <div>
-          <label>
-            <input
-              type="checkbox"
-              name="Facebook"
-              checked={platforms.Facebook}
-              onChange={handleCheckboxChange}
-            />
-            Facebook
-          </label>
-        </div>
+        {Object.keys(platforms).map(platform => (
+          <div key={platform}>
+            <label>
+              <input
+                type="checkbox"
+                name={platform}
+                checked={platforms[platform as keyof typeof platforms]}
+                onChange={handleCheckboxChange}
+              />
+              {platform}
+            </label>
+            {platforms[platform as keyof typeof platforms] && (
+              <select
+                name={platform}
+                value={styles[platform as keyof typeof styles]}
+                onChange={handleStyleChange}
+                style={{ marginLeft: '10px', color: 'black' }}
+              >
+                <option value="Formal">Formal</option>
+                <option value="Casual">Casual</option>
+              </select>
+            )}
+          </div>
+        ))}
       </div>
     </div>
   );
