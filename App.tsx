@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import ReactQuill from 'react-quill-new';
 import 'react-quill-new/dist/quill.snow.css';
+import { generateTitles } from './lib/gemini';
 
 function App() {
   const [value, setValue] = useState('');
@@ -14,6 +15,7 @@ function App() {
     X: 'Casual',
     Facebook: 'Casual',
   });
+  const [titles, setTitles] = useState<string[]>([]);
 
   const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { name, checked } = event.target;
@@ -29,6 +31,11 @@ function App() {
       ...prevStyles,
       [name]: value,
     }));
+  };
+
+  const handleGenerateTitles = async () => {
+    const generatedTitles = await generateTitles(value);
+    setTitles(generatedTitles);
   };
 
   const handlePublish = () => {
@@ -82,6 +89,17 @@ function App() {
               )}
             </div>
           ))}
+        </div>
+        <div style={{ marginTop: '20px' }}>
+          <h3>Generated Titles:</h3>
+          <ul>
+            {titles.map((title, index) => (
+              <li key={index}>{title}</li>
+            ))}
+          </ul>
+          <button onClick={handleGenerateTitles} style={{ marginTop: '10px' }}>
+            Generate Titles
+          </button>
         </div>
         <button
           onClick={handlePublish}
