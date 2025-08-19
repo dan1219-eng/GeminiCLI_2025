@@ -35,7 +35,7 @@ function App() {
   };
 
   const handleGenerateTitles = async () => {
-    const response = await fetch('https://us-central1-gcp-project-for-gemini.cloudfunctions.net/generateTitles', {
+    const response = await fetch('https://generatetitles-1089634354117.us-central1.run.app', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -50,7 +50,7 @@ function App() {
     const selectedPlatform = Object.keys(platforms).find(platform => platforms[platform as keyof typeof platforms]);
     if (selectedPlatform) {
       const style = styles[selectedPlatform];
-      const response = await fetch('https://us-central1-gcp-project-for-gemini.cloudfunctions.net/rewriteArticle', {
+      const response = await fetch('https://rewritearticle-1089634354117.us-central1.run.app', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -65,7 +65,7 @@ function App() {
   };
 
   const handleProofread = async () => {
-    const response = await fetch('https://us-central1-gcp-project-for-gemini.cloudfunctions.net/proofreadArticle', {
+    const response = await fetch('https://proofreadarticle-1089634354117.us-central1.run.app', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
